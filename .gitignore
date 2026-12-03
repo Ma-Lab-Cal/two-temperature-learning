@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+figures/out_v7/
+figures/v7/_numbers/
+code/results/

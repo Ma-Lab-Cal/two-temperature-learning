@@ -1,0 +1,384 @@
+{
+ "declared_sha256": "e5171a806050b9a68faabed55bfe4c9dbf1db44de11ba43931768e8474f0ca6d",
+ "summary": {
+  "n_clauses": 28,
+  "n_in_band": 27
+ },
+ "clauses": {
+  "G1": {
+   "value": 0.02880609390908937,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 504,
+    "n_uncensored": 432,
+    "frac_pass": 0.9603174603174603,
+    "err_sd": 0.01638775254324259,
+    "ratio_mean": 0.39446814400765623,
+    "clock_mean": 0.36566205009856695,
+    "n_censored": 72
+   },
+   "text": "RBM (probit and logistic, all tau, r, data): onset ratio (A1 onset / A0 onset at rate multiplier m=1, 3000 updates) minus the clock prediction of gr_theory.onset_ratio, mean over (cell, seed) pairs with both onsets; claim: at least 95 percent of (cell, seed) pairs have ratio below 0.6 (a pair whose A0 never orders within 3000 updates counts as passed if the A1 onset is at most 1800)"
+  },
+  "G2": {
+   "value": 0.013372562988413269,
+   "in_band": true,
+   "claim_met": false,
+   "extra": {
+    "n": 84,
+    "n_uncensored": 60,
+    "frac_pass": 0.9285714285714286,
+    "err_sd": 0.012105732432116356,
+    "ratio_mean": 0.3623582039419066,
+    "clock_mean": 0.3489856409534934,
+    "n_censored": 24
+   },
+   "text": "circuit: same statistic on the 28 data-axis machines (P2)"
+  },
+  "G2b": {
+   "value": 0.012801637692019504,
+   "in_band": 1.0,
+   "claim_met": null,
+   "extra": {
+    "n_machines": 20
+   },
+   "text": "circuit: sd across machines of the per-machine mean onset ratio (uncensored): the ratio does not depend on the data spectrum"
+  },
+  "G3": {
+   "value": 0.08208129153135187,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 492
+   },
+   "text": "all onset pairs: Pearson correlation between (ratio minus clock) and log(lambda_1/lambda_2) of the data; claim |r| < 0.3"
+  },
+  "G4": {
+   "value": 0.03832920660598596,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 24,
+    "frac_pos": 1.0
+   },
+   "text": "RBM MNIST and Fashion (P1): onset ratio at tau=4 minus at tau=0.5, mean over (dataset, law, r); claim: positive on at least 75 percent"
+  },
+  "G5a": {
+   "value": 0.05161076279953631,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 28,
+    "frac_positive": 1.0,
+    "by_family": {
+     "cifar": 0.0686,
+     "fashion": 0.0428,
+     "kmnist": 0.0579,
+     "mnist": 0.0574,
+     "planted": 0.0506,
+     "text": 0.0327
+    }
+   },
+   "text": "circuit (P2, 28 machines, 3 seeds): held-out reconstruction log-likelihood gain A1 minus A0 per spin at T=1000 (m=300), mean over machines; claim: positive on at least 90 percent of machines"
+  },
+  "G5b": {
+   "value": 0.05347605776162239,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 28,
+    "frac_positive": 1.0,
+    "by_family": {
+     "cifar": 0.0813,
+     "fashion": 0.0583,
+     "kmnist": 0.0562,
+     "mnist": 0.0519,
+     "planted": 0.0503,
+     "text": 0.0308
+    }
+   },
+   "text": "same at T=3000"
+  },
+  "G5c": {
+   "value": 0.04726205330661889,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 28,
+    "frac_positive": 1.0,
+    "by_family": {
+     "cifar": 0.0725,
+     "fashion": 0.0623,
+     "kmnist": 0.0548,
+     "mnist": 0.0408,
+     "planted": 0.0421,
+     "text": 0.0256
+    }
+   },
+   "text": "same at T=10000"
+  },
+  "G6": {
+   "value": 0.8746175460698709,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 28,
+    "frac_ge_0p75": 0.8571428571428571
+   },
+   "text": "circuit persistence: mean over machines (gain at 3000 above 0.01) of gain(10000)/gain(3000)"
+  },
+  "G7": {
+   "value": 0.06303807885974692,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 28,
+    "mean_pred": -0.009562021098124535,
+    "mean_meas": 0.0534760577616224
+   },
+   "text": "circuit: measured gain at T=3000 minus the time-shift model LL0(rho T) - LL0(T) (rho = 1/clock): the circuit gain is a ceiling shift, not a time shift; claim: the excess is at least 0.03 on at least 80 percent of machines"
+  },
+  "G8": {
+   "value": 0.061355021229938085,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 28,
+    "frac_r2_ge_0p9": 0.9642857142857143,
+    "frac_monotone": 0.9285714285714286,
+    "b_range": [
+     0.022438560822979372,
+     0.09149420489118017
+    ]
+   },
+   "text": "circuit w_t scan (P5, w_t in 0.6, 0.8, 0.9, 0.95, 0.99, 1.1, 8000 updates): per-machine slope b of gain = b ln c through the origin, mean over machines; claim: R^2 >= 0.9 and b in [0.03, 0.11] on at least 80 percent of machines"
+  },
+  "G9": {
+   "value": 0.05206079780912037,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 24,
+    "by_law": {
+     "logistic": 0.0471,
+     "probit": 0.057
+    },
+    "by_tau": {
+     "2.0": 0.051,
+     "4.0": 0.0531
+    }
+   },
+   "text": "RBM MNIST tau >= 2 (P1, both laws, r 1, 2, 4): LL gain at T=3000, mean over cells; claim: positive on at least 80 percent of cells"
+  },
+  "G10": {
+   "value": 0.013660874920114302,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 24,
+    "by_law": {
+     "logistic": 0.0138,
+     "probit": 0.0136
+    },
+    "by_tau": {
+     "2.0": 0.0096,
+     "4.0": 0.0177
+    }
+   },
+   "text": "RBM Fashion tau >= 2: LL gain at T=3000 (predicted small: no gain of practical size)"
+  },
+  "G11a": {
+   "value": -0.02834773005472513,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 12,
+    "by_law": {
+     "logistic": -0.0237,
+     "probit": -0.0329
+    },
+    "by_tau": {
+     "0.5": -0.0283
+    }
+   },
+   "text": "RBM MNIST tau = 0.5 (hidden layer hotter): LL gain at T=3000; claim: negative on at least 60 percent of cells"
+  },
+  "G11b": {
+   "value": 0.000771787644782872,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 12,
+    "by_law": {
+     "logistic": 0.0022,
+     "probit": -0.0006
+    },
+    "by_tau": {
+     "0.5": 0.0008
+    }
+   },
+   "text": "RBM Fashion tau = 0.5: LL gain at T=3000 (predicted zero)"
+  },
+  "G12": {
+   "value": 0.07938119766270342,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 12
+   },
+   "text": "RBM MNIST: LL gain at tau=2 minus at tau=0.5 (T=3000), mean over (dataset, law, r); claim: at least 0.04 on at least 75 percent"
+  },
+  "G13": {
+   "value": 0.05904042904084548,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 8
+   },
+   "text": "RBM MNIST tau >= 2: LL gain at r=4 minus at r=1 (T=3000), mean over (dataset, law, tau); claim: positive on at least 75 percent"
+  },
+  "G14": {
+   "value": {
+    "kmnist": 0.07014124815769474,
+    "cifar": 0.01732050611126732,
+    "text": 0.02686761661153734,
+    "planted": 0.03524017215323564
+   },
+   "in_band": {
+    "kmnist": true,
+    "cifar": true,
+    "text": true,
+    "planted": true
+   },
+   "claim_met": null,
+   "extra": {
+    "kmnist": 16,
+    "cifar": 16,
+    "text": 16,
+    "planted": 24
+   },
+   "text": "RBM on the other data (P3, tau 1 and 2, both laws): LL gain at T=3000, mean over cells, per family"
+  },
+  "G15": {
+   "value": {
+    "kmnist": 0.8516580425803739,
+    "kmnist_n": 1,
+    "cifar": 0.2691620159136992,
+    "cifar_n": 1,
+    "text": 0.5028648685848435,
+    "text_n": 1,
+    "planted": 0.20537761233830928,
+    "planted_n": 3
+   },
+   "in_band": true,
+   "claim_met": null,
+   "extra": {},
+   "text": "RBM other data and P4 long rows: pooled gain(30000)/gain(1000) per family; kmnist at least 0.6; cifar at most 0.9, text and planted at most 0.6 (transient gain on spectrally simple data)"
+  },
+  "G16a": {
+   "value": 0.5118051085171391,
+   "in_band": false,
+   "claim_met": null,
+   "extra": {
+    "n": 2,
+    "d3": 0.05388052324115404,
+    "d100": 0.033612401245492404
+   },
+   "text": "circuit long rows (P4, 100000 updates, MNIST and Fashion machines): mean of gain(100000)/gain(3000)"
+  },
+  "G16b": {
+   "value": 0.026530325248271536,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 8,
+    "d3": 0.03018997833161567,
+    "by_family": {
+     "fashion": 0.0088,
+     "mnist": 0.0442
+    },
+    "by_kind": {
+     "logistic": 0.0234,
+     "probit": 0.0297
+    }
+   },
+   "text": "RBM long rows (P4, MNIST and Fashion, tau 1 and 4, both laws): mean LL gain at 100000 updates (convergence)"
+  },
+  "G17a": {
+   "value": 0.000476842367629129,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 168,
+    "corr": 0.33163359980447127,
+    "rmse": 0.034258932823703604,
+    "mean_meas": 0.026150901382106427,
+    "mean_pred": 0.02662774374973556
+   },
+   "text": "RBM time-shift model (gain = LL0(rho T) - LL0(T), rho = 1/clock, A0 curve of the same cell): bias (prediction minus measurement) at T=1000 over all RBM cells; claim: cell correlation >= 0.3 and rmse <= 0.04"
+  },
+  "G17b": {
+   "value": -0.0025399829655896986,
+   "in_band": true,
+   "claim_met": false,
+   "extra": {
+    "n": 168,
+    "corr": 0.18883600878193016,
+    "rmse": 0.03539212693968249,
+    "mean_meas": 0.025281734738125904,
+    "mean_pred": 0.022741751772536206
+   },
+   "text": "same at T=3000"
+  },
+  "G18a": {
+   "value": 0.1783425925925926,
+   "in_band": true,
+   "claim_met": true,
+   "extra": {
+    "n": 36
+   },
+   "text": "RBM MNIST tau >= 1: linear-probe accuracy gain on hidden means at T=3000, mean over cells; claim: positive on at least 75 percent"
+  },
+  "G18b": {
+   "value": 0.007166666666666662,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 48,
+    "mean_signed": 0.003180555555555558
+   },
+   "text": "RBM Fashion: mean absolute probe gain at T=3000"
+  },
+  "G18c": {
+   "value": 0.005705128205128206,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 26,
+    "mean_signed": -0.0020641025641025632
+   },
+   "text": "circuit, all machines except MNIST: mean absolute probe gain at T=10000"
+  },
+  "G19a": {
+   "value": 0.8125,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 16,
+    "mean": 0.05863235582204075
+   },
+   "text": "RBM KMNIST (P3): fraction of cells where A1 has the higher (worse) MMD^2 between free-running samples and held-out spins at T=10000"
+  },
+  "G19b": {
+   "value": -0.007408610418060533,
+   "in_band": true,
+   "claim_met": null,
+   "extra": {
+    "n": 28,
+    "frac_pos": 0.5,
+    "sd_cells": 0.026057470593609865
+   },
+   "text": "circuit: mean MMD^2 change at T=10000 over the 28 machines is within +-0.05 of zero (sample quality unchanged)"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+* task e4-circuit-foundry: the PDK's sg13_lv_nmos / sg13_lv_pmos (sg13g2_moslv_mod.lib, ng = 1 or as given, rfmode 0) with the local
+* mismatch passed as explicit instance parameters instead of agauss: dvt (delvto, V), fu (factuo), dw, dl (m). The draws are made in
+* Python with the PDK's one-sigma terms (sg13g2_moslv_mismatch.lib: nmos delvto 3.9 mV um, factuo 0.5 % um, dw 4 nm, dl 2 nm;
+* pmos 2.2 mV um, 0.33 % um, 4 nm, 2 nm), so that a latch keeps its offsets across every transient of a run while the threshold
+* noise is reseeded. With dvt = dw = dl = 0 and fu = 1 the device is the PDK's nominal device line for line.
+.subckt sg13n_mm d g s b w=0.35u l=0.34u dvt=0 fu=1 dw=0 dl=0 as=0 ad=0 pd=0 ps=0 trise=0 z1=0.34e-6 z2=0.38e-6 wmin=0.15e-6 ng=1 m=1 rfmode=0 pre_layout=1 mm_ok=0
+.include sg13g2_moslv_parm.lib
+.if (as <= 1e-50)
+Nsg13_lv_nmos d g s b sg13g2_lv_nmos_psp w='w+dw' l='l+dl' nf=1 mult=1
++ as='max(w,wmin)*z1' ad='max(w,wmin)*z1' ps='2*(max(w,wmin)+z1)' pd='2*(max(w,wmin)+z1)'
++ dta=trise ngcon=2 delvto='dvt' factuo='fu'
+.else
+Nsg13_lv_nmos d g s b sg13g2_lv_nmos_psp w='w+dw' l='l+dl' nf=1 mult=1 as='as' ad='ad' pd='pd' ps='ps'
++ dta=trise ngcon=2 delvto='dvt' factuo='fu'
+.endif
+.ends sg13n_mm
+.subckt sg13p_mm d g s b w=0.35u l=0.28u dvt=0 fu=1 dw=0 dl=0 as=0 ad=0 pd=0 ps=0 trise=0 z1=0.34e-6 z2=0.38e-6 wmin=0.15e-6 ng=1 m=1 rfmode=0 pre_layout=1 mm_ok=0
+.include sg13g2_moslv_parm.lib
+.if (as <= 1e-50)
+Nsg13_lv_pmos d g s b sg13g2_lv_pmos_psp w='w+dw' l='l+dl' nf=1 mult=1
++ as='max(w,wmin)*z1' ad='max(w,wmin)*z1' ps='2*(max(w,wmin)+z1)' pd='2*(max(w,wmin)+z1)'
++ dta=trise ngcon=2 delvto='dvt' factuo='fu'
+.else
+Nsg13_lv_pmos d g s b sg13g2_lv_pmos_psp w='w+dw' l='l+dl' nf=1 mult=1 as='as' ad='ad' pd='pd' ps='ps'
++ dta=trise ngcon=2 delvto='dvt' factuo='fu'
+.endif
+.ends sg13p_mm

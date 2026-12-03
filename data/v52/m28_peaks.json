@@ -1,0 +1,13 @@
+{
+ "source": "viz data/runs/m28_h196_<arm>_s0.npz, max over training of m_chiabs_u1 * 784 and m_chiabsh_u1 * 196",
+ "runs": {
+  "rbm_y1": {
+   "chiv": 7.575319326985638,
+   "chih": 3.509385064486334
+  },
+  "rbm_1t": {
+   "chiv": 5.703199937863887,
+   "chih": 4.521443610474309
+  }
+ }
+}

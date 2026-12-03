@@ -1,0 +1,13 @@
+{
+ "F1": {
+  "dataset": "mnist14_test",
+  "n_v": 196,
+  "n_h": 784,
+  "law": "probit",
+  "circuit": true,
+  "arm": "paper",
+  "r": 4.0,
+  "tau": 2.0,
+  "shape": "mnist14_test_h784"
+ }
+}

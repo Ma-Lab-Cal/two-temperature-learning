@@ -1,0 +1,15 @@
+# Python 3.11. Versions pinned to the tested environment.
+# torch: the CPU wheel is enough for every driver
+# (pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt).
+numpy==2.3.1
+scipy==1.16.0
+torch==2.11.0
+matplotlib==3.10.3
+pandas==2.2.2
+scikit-learn==1.7.2
+networkx==3.5
+pytest
+# Figure assembly (figures/): places the panel PDFs on the page.
+pypdf==7.2.0
+# Only the circuit-simulation (SPICE) drivers need these; the two-temperature / RKM drivers do not:
+# PySpice==1.5  plus the ngspice 41 shared library (conda-forge: ngspice ngspice-lib)
